@@ -1,70 +1,36 @@
-# Getting Started with Create React App
+# Finance Ledger Web
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React front end for a double entry bookkeeping app. You create and edit journal entries, check that debits and credits balance, and build profit and loss statements and balance sheets for a date range. The backend is in [finance-ledger-api](https://github.com/YousefAlbarqawi/finance-ledger-api).
 
-## Available Scripts
+Built in 2022.
 
-In the project directory, you can run:
+## Stack
 
-### `npm start`
+- React 18 with Create React App
+- React Router 6
+- Bootstrap 5
+- Axios through one shared instance in `src/helper/API.js`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Structure
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
+src/
+  Pages/        Home, JournalEntries, CreateNewJournalEntry, EditJournalEntry,
+                ViewJournalEntry, Reports, CreateReport, EditReport,
+                ShowReports, ViewReport
+  Components/   JournalEntry, SummaryCard, NavBar, RouteBars, PageWrapper
+  Routing.js    all routes in one place
+```
 
-### `npm test`
+`Coding GuideLines.md` and `Folders Structure.md` are the conventions the project was written against.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+A journal entry form lets you add as many account lines as you need, each with a debit or a credit. Reports are created from a form with a date range, accounting method, rounding, footer text and whether to show account codes or hide zero balances. The API saves those settings and recalculates the numbers every time you open the report.
 
-### `npm run build`
+## Running locally
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Set the API address in `src/helper/API.js`.
